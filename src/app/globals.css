@@ -442,3 +442,24 @@ body::before {
 .folio-link{transition:transform .2s var(--ease-ink),background-color .2s var(--ease-ink),border-color .2s var(--ease-ink)}
 .folio-link:hover{transform:translate(-2px,-2px);background:var(--surface-3);border-color:var(--line-strong)}
 @media(prefers-reduced-motion:reduce){.marquee-track,.spin-slow{animation:none!important}}
+
+/* ===== FIX: Cover / Banner + Hero layout (from screenshot) ===== */
+.folio-profile-cover{height:170px!important;min-height:150px;background:#12100d!important;position:relative;overflow:hidden}
+@media(min-width:768px){.folio-profile-cover{height:210px!important}}
+.folio-profile-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(18,16,13,.55) 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+.folio-profile-cover-image{object-fit:contain!important;object-position:center;padding:22px 16px;max-height:100%;width:100%}
+.hero-cover-fallback{height:100%}
+/* 2. SOLAR: background only, NEVER over text. Contained, faded, masked */
+.hero-solar-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-solar-bg .solar-system{opacity:.55;mask-image:radial-gradient(ellipse 90% 85% at 50% 55%,black 55%,transparent 82%);-webkit-mask-image:radial-gradient(ellipse 90% 85% at 50% 55%,black 55%,transparent 82%)}
+.hero-solar-bg .solar-system .sun{width:64px!important;height:64px!important}
+.hero-solar-bg .solar-system .planet{box-shadow:inset -6px -5px 10px rgba(0,0,0,.5)}
+/* Hero content ALWAYS above solar */
+.hero-content{position:relative;z-index:2}
+.hero-name{position:relative;z-index:2;text-shadow:0 2px 18px rgba(18,16,13,.9),0 1px 0 rgba(18,16,13,.9)}
+.hero-tagline{position:relative;z-index:2}
+/* 3. AVATAR: full, not cut, clean ring, sits on divider not on cover */
+.folio-avatar-wrap{position:relative;z-index:3;margin-top:-52px!important;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 0 0 1px var(--line),4px 6px 0 0 rgba(142,42,25,.18)}
+.folio-avatar-wrap img,.folio-avatar-wrap [role="img"]{width:104px!important;height:104px!important;border-radius:999px!important;object-fit:cover!important;border:none!important}
+@media(min-width:768px){.folio-avatar-wrap{margin-top:-62px!important}.folio-avatar-wrap img,.folio-avatar-wrap [role="img"]{width:132px!important;height:132px!important}}
+@media(max-width:640px){.hero-solar-bg .solar-system{transform:scale(.78);opacity:.45}}
