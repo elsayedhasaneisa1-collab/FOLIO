@@ -493,7 +493,7 @@ function Hero({
   return (
     <header className={`relative isolate overflow-hidden ${template === "glass" ? "hero-glass" : ""}`}
       style={{ background: design.theme.pageBackground || bg }}>
-      <div aria-hidden="true" className={`hero-art hero-art-${template}`} style={{ "--hero-accent": accent, "--hero-secondary": secondary } as React.CSSProperties}>
+      <div aria-hidden="true" className={`hero-solar-bg hero-art hero-art-${template}`} style={{ "--hero-accent": accent, "--hero-secondary": secondary } as React.CSSProperties}>
         {template === "solar" && (
           <div className="solar-system" aria-hidden="true">
             <i className="sun" />
@@ -511,18 +511,18 @@ function Hero({
         {template === "glass" && <><i className="glass-orb glass-one"/><i className="glass-orb glass-two"/></>}
         {template === "creative" && <><i className="creative-shape shape-one"/><i className="creative-shape shape-two"/><i className="creative-shape shape-three"/></>}
       </div>
-      <div className={`relative mx-auto w-full max-w-6xl px-5 pb-12 md:px-8 ${isCentered ? "text-center" : ""}`}>
-        <div className={`-mt-16 flex flex-col gap-5 md:-mt-20 ${isCentered ? "items-center" : "items-start"}`}>
+      <div className={`hero-content relative mx-auto w-full max-w-6xl px-5 pb-12 pt-2 md:px-8 ${isCentered ? "text-center" : ""}`}>
+        <div className={`flex flex-col gap-5 ${isCentered ? "items-center" : "items-start"}`}>
           {profile.avatarUrl && (() => {
             const av = avatarStyle(profile.avatarUrl, 176, 999);
-            return <div className="relative z-10 rounded-full p-1.5" style={{ background: accent, boxShadow: "4px 4px 0 0 var(--accent-deep, #8e2a19)" }}>
-              {av.tile === null ? <img src={av.src} alt={profile.name || "الصورة الشخصية"} draggable={false} className="h-40 w-40 rounded-full border-4 object-cover md:h-52 md:w-52" style={{ borderColor: bg }} /> : <div role="img" aria-label={profile.name || "الصورة الشخصية"} className="h-40 w-40 rounded-full border-4 md:h-52 md:w-52" style={{ ...av.style, width: undefined, height: undefined, borderColor: bg }} />}
+            return <div className="folio-avatar-wrap">
+              {av.tile === null ? <img src={av.src} alt={profile.name || "الصورة الشخصية"} draggable={false} className="rounded-full object-cover" /> : <div role="img" aria-label={profile.name || "الصورة الشخصية"} className="rounded-full" style={{ ...av.style }} />}
             </div>;
           })()}
           <div className="max-w-4xl">
             <p className="label mb-3 inline-flex rounded-full border px-3 py-1.5" style={{ color: accent, borderColor: `${accent}66`, background: `${accent}14` }}>FOLIO · صفحة شخصية</p>
-            <h1 className="display text-4xl font-bold leading-tight md:text-6xl" style={{ color: fg }}>{profile.name || "اسمك هنا"}</h1>
-            {profile.tagline && <p className="mt-4 text-lg leading-8 opacity-80 md:text-xl"><WordReveal text={profile.tagline} delay={0.2}/></p>}
+            <h1 className="hero-name display text-4xl font-bold leading-tight md:text-6xl" style={{ color: fg }}>{profile.name || "اسمك هنا"}</h1>
+            {profile.tagline && <p className="hero-tagline mt-4 text-lg leading-8 opacity-80 md:text-xl"><WordReveal text={profile.tagline} delay={0.2}/></p>}
             {profile.bio && <p className="mt-3 max-w-3xl text-base leading-8 opacity-70">{profile.bio}</p>}
             {(design.social?.items?.length ?? 0) > 0 && <div className="mt-6"><p className="label mb-3" style={{ color: accent }}>روابطي</p><SocialRow social={design.social} accent={accent}/></div>}
           </div>
@@ -698,7 +698,7 @@ export default function PageRenderer({
       />
 
       <section
-        className="folio-profile-cover relative flex h-[220px] w-full items-center justify-center overflow-hidden sm:h-[280px] md:h-[340px] lg:h-[400px]"
+        className="folio-profile-cover relative flex w-full items-center justify-center overflow-hidden"
         aria-label="غلاف الصفحة"
         style={{ background: bg }}
       >
