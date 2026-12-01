@@ -375,6 +375,8 @@ body::before {
 }
 
 /* FOLIO profile cover themes */
+.folio-profile-cover{isolation:isolate;background-image:radial-gradient(ellipse at 18% 12%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 58%)}
+.folio-profile-cover-image{padding:clamp(8px,2.5vw,28px);object-position:center;}
 .hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.95}
 .hero-art-solar{background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--hero-accent) 18%,transparent),transparent 55%),linear-gradient(135deg,#080d20,#10142b 55%,#080d20)}
 .solar-system{position:absolute;inset:0;display:grid;place-items:center}
