@@ -494,19 +494,7 @@ function Hero({
     <header className={`relative isolate overflow-hidden ${template === "glass" ? "hero-glass" : ""}`}
       style={{ background: design.theme.pageBackground || bg }}>
       <div aria-hidden="true" className={`hero-solar-bg hero-art hero-art-${template}`} style={{ "--hero-accent": accent, "--hero-secondary": secondary } as React.CSSProperties}>
-        {template === "solar" && (
-          <div className="solar-system" aria-hidden="true">
-            <i className="sun" />
-            <i className="orbit orbit-mercury"><b className="planet planet-mercury"><span className="planet-label">Mercury</span></b></i>
-            <i className="orbit orbit-venus"><b className="planet planet-venus"><span className="planet-label">Venus</span></b></i>
-            <i className="orbit orbit-earth"><b className="planet planet-earth"><span className="planet-label">Earth</span></b></i>
-            <i className="orbit orbit-mars"><b className="planet planet-mars"><span className="planet-label">Mars</span></b></i>
-            <i className="orbit orbit-jupiter"><b className="planet planet-jupiter"><span className="planet-label">Jupiter</span></b></i>
-            <i className="orbit orbit-saturn"><b className="planet planet-saturn"><span className="planet-label">Saturn</span></b></i>
-            <i className="orbit orbit-uranus"><b className="planet planet-uranus"><span className="planet-label">Uranus</span></b></i>
-            <i className="orbit orbit-neptune"><b className="planet planet-neptune"><span className="planet-label">Neptune</span></b></i>
-          </div>
-        )}
+        {/* Solar removed - logo on top instead */}
         {template === "luxury" && <div className="luxury-lines"/>}
         {template === "glass" && <><i className="glass-orb glass-one"/><i className="glass-orb glass-two"/></>}
         {template === "creative" && <><i className="creative-shape shape-one"/><i className="creative-shape shape-two"/><i className="creative-shape shape-three"/></>}
