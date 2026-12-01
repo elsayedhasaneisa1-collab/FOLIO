@@ -698,7 +698,7 @@ export default function PageRenderer({
       />
 
       <section
-        className="folio-profile-cover relative flex w-full items-center justify-center overflow-hidden"
+        className="folio-profile-cover facebook-cover relative flex w-full items-center justify-center overflow-hidden"
         aria-label="غلاف الصفحة"
         style={{ background: bg }}
       >
