@@ -378,26 +378,67 @@ body::before {
 .folio-profile-cover{isolation:isolate;background-image:radial-gradient(ellipse at 18% 12%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 58%)}
 .folio-profile-cover-image{padding:clamp(8px,2.5vw,28px);object-position:center;}
 .hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.95}
-.hero-art-solar{background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--hero-accent) 18%,transparent),transparent 55%),linear-gradient(135deg,#080d20,#10142b 55%,#080d20)}
-.solar-system{position:absolute;inset:0;display:grid;place-items:center}
-.solar-system .sun{width:clamp(58px,9vw,110px);height:clamp(58px,9vw,110px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,var(--hero-accent) 42%,#e36c32 75%);box-shadow:0 0 35px var(--hero-accent),0 0 110px color-mix(in srgb,var(--hero-accent) 50%,transparent)}
-.solar-system .orbit{position:absolute;border:1px solid #ffffff38;border-radius:50%;transform:rotate(-18deg)}
-.solar-system .orbit-one{width:clamp(170px,28vw,340px);height:clamp(85px,14vw,170px)}
-.solar-system .orbit-two{width:clamp(260px,45vw,540px);height:clamp(130px,23vw,270px);transform:rotate(24deg)}
-.solar-system .orbit-three{width:clamp(350px,62vw,740px);height:clamp(175px,31vw,370px);transform:rotate(-34deg)}
-.solar-system .orbit b{position:absolute;top:50%;left:0;width:13px;height:13px;border-radius:50%;background:var(--hero-secondary);box-shadow:0 0 18px var(--hero-secondary)}
-.solar-system .orbit-two b{width:18px;height:18px;background:#e8c27b;box-shadow:0 0 20px #e8c27b}
-.solar-system .orbit-three b{width:9px;height:9px;background:#9fd5ff;box-shadow:0 0 15px #9fd5ff}
-.hero-art-luxury{background:radial-gradient(ellipse at 80% 20%,color-mix(in srgb,var(--hero-accent) 22%,transparent),transparent 42%),linear-gradient(120deg,#17130f,#30251c 50%,#100f10)}
+.hero-art-solar{background:radial-gradient(ellipse at 50% 58%,color-mix(in srgb,var(--hero-accent) 14%,transparent),transparent 52%),linear-gradient(180deg,var(--surface) 0%,var(--surface-3) 100%)}
+.solar-system{position:absolute;inset:0;display:grid;place-items:center;contain:layout paint;overflow:hidden}
+/* Sun: static glow (no animated shadow = 0 repaint cost), planets move with transform only */
+.solar-system .sun{position:relative;z-index:3;width:clamp(84px,12vw,150px);height:clamp(84px,12vw,150px);border-radius:50%;background:radial-gradient(circle at 38% 32%,#fffbe8 0%,#fff07a 18%,#ffcf3f 38%,#ff8a1e 62%,#e8490f 84%,#8e2a19 100%);box-shadow:0 0 30px rgba(255,180,40,.75),0 0 90px rgba(255,120,20,.45),0 0 180px rgba(210,69,43,.25)}
+.solar-system .sun::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,90,.9) 0%,rgba(255,160,40,.55) 22%,rgba(255,120,20,.18) 42%,transparent 62%);filter:blur(1px)}
+.solar-system .sun::after{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(circle,rgba(255,210,90,.28),rgba(255,160,40,0) 58%);pointer-events:none}
+.solar-system .orbit{position:absolute;top:50%;left:50%;border:1px solid color-mix(in srgb,var(--text) 14%,transparent);border-radius:50%;transform:translate(-50%,-50%) rotateX(58deg);transform-style:preserve-3d;will-change:transform}
+.solar-system .orbit-mercury{width:min(52vw,340px);height:calc(min(52vw,340px)*.36);animation:solar-orbit 12s linear infinite}
+.solar-system .orbit-venus{width:min(68vw,460px);height:calc(min(68vw,460px)*.36);animation:solar-orbit 20s linear infinite}
+.solar-system .orbit-earth{width:min(88vw,600px);height:calc(min(88vw,600px)*.36);animation:solar-orbit 32s linear infinite}
+.solar-system .orbit-mars{width:min(108vw,740px);height:calc(min(108vw,740px)*.36);animation:solar-orbit 46s linear infinite}
+.solar-system .orbit-jupiter{width:min(132vw,920px);height:calc(min(132vw,920px)*.36);animation:solar-orbit 68s linear infinite}
+.solar-system .orbit-saturn{width:min(158vw,1100px);height:calc(min(158vw,1100px)*.36);animation:solar-orbit 95s linear infinite}
+.solar-system .orbit-uranus{width:min(184vw,1280px);height:calc(min(184vw,1280px)*.36);animation:solar-orbit 125s linear infinite}
+.solar-system .orbit-neptune{width:min(210vw,1460px);height:calc(min(210vw,1460px)*.36);animation:solar-orbit 160s linear infinite}
+@keyframes solar-orbit{from{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(0deg)}to{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(360deg)}}
+/* REAL PLANETS - not dots: true relative sizes, shaded sphere, surface detail */
+.solar-system .planet{position:absolute;top:50%;left:100%;border-radius:50%;transform:translate(-50%,-50%);box-shadow:inset -10px -8px 18px rgba(0,0,0,.55),inset 6px 6px 14px rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.25)}
+/* Mercury - grey cratered rock */
+.solar-system .planet-mercury{width:18px;height:18px;background:radial-gradient(circle at 32% 28%,#d8cec0 0%,#a89a8a 28%,#7a6e60 58%,#4a423a 100%)}
+/* Venus - thick yellow clouds, swirling */
+.solar-system .planet-venus{width:32px;height:32px;background:repeating-linear-gradient(115deg,#ffe9b0 0 4px,#f2c96e 4px 7px,#e8b45a 7px 10px,#ffe9b0 10px 14px),radial-gradient(circle at 32% 28%,#fff3c4,#d9a84e 65%,#8a5a1e 100%);background-blend-mode:multiply}
+/* Earth - blue oceans, green/brown continents, white clouds, polar cap */
+.solar-system .planet-earth{width:34px;height:34px;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.95) 0 6%,transparent 7%),radial-gradient(circle at 68% 62%,#16a34a 0 14%,transparent 15%),radial-gradient(circle at 38% 68%,#a16207 0 10%,transparent 11%),radial-gradient(circle at 72% 28%,#22c55e 0 9%,transparent 10%),radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.35) 0 18%,transparent 19%),radial-gradient(circle at 32% 30%,#7dd3fc 0%,#2563eb 42%,#0c2a6b 78%,#071a44 100%)}
+/* Mars - red desert + dark patches + white polar cap */
+.solar-system .planet-mars{width:24px;height:24px;background:radial-gradient(circle at 50% 8%,#fff 0 8%,transparent 9%),radial-gradient(circle at 30% 60%,#7c2d12 0 18%,transparent 19%),radial-gradient(circle at 70% 35%,#9a3412 0 16%,transparent 17%),radial-gradient(circle at 32% 30%,#fca5a5 0%,#ea580c 38%,#9a3412 72%,#431407 100%)}
+/* Jupiter - biggest, real gas bands + Great Red Spot */
+.solar-system .planet-jupiter{width:78px;height:78px;background:radial-gradient(circle at 62% 68%,#c2410c 0 9%,transparent 10%),repeating-linear-gradient(180deg,#f7e3c0 0 6px,#e8b07a 6px 10px,#c98a5a 10px 14px,#f2d8b0 14px 20px,#b45309 20px 23px,#f7e3c0 23px 30px),radial-gradient(circle at 32% 28%,#fff7e0,#e8b07a 60%,#7c2d12 100%);background-blend-mode:normal}
+/* Saturn - pale gold + wide real rings */
+.solar-system .planet-saturn{width:62px;height:62px;background:repeating-linear-gradient(180deg,#fde68a 0 5px,#eab308 5px 8px,#fde68a 8px 12px,#b8912f 12px 15px),radial-gradient(circle at 32% 28%,#fff7cc,#d9ae4e 60%,#6b4a0a 100%)}
+.solar-system .planet-saturn::after{content:"";position:absolute;left:50%;top:50%;width:108px;height:26px;border:3px solid rgba(217,174,78,.85);border-top-color:rgba(255,240,180,.9);border-bottom-color:rgba(140,100,20,.6);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);box-shadow:0 0 0 1px rgba(184,145,47,.35)}
+/* Uranus - cyan ice giant, tilted ring */
+.solar-system .planet-uranus{width:44px;height:44px;background:radial-gradient(circle at 32% 28%,#ecfeff 0%,#a5f3fc 28%,#22d3ee 62%,#0e7490 100%)}
+.solar-system .planet-uranus::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:14px;border:1.5px solid rgba(165,243,252,.7);border-radius:50%;transform:translate(-50%,-50%) rotate(72deg)}
+/* Neptune - deep blue + dark storm spot + white streak */
+.solar-system .planet-neptune{width:42px;height:42px;background:radial-gradient(circle at 55% 58%,#0f172a 0 12%,transparent 13%),linear-gradient(115deg,transparent 0 42%,rgba(255,255,255,.65) 43% 46%,transparent 47% 100%),radial-gradient(circle at 32% 28%,#bfdbfe 0%,#3b82f6 38%,#1e40af 72%,#0b1e5a 100%)}
+.solar-system .planet-label{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:600 9px/1 var(--font-mono);letter-spacing:.08em;color:color-mix(in srgb,var(--text) 55%,transparent);white-space:nowrap;pointer-events:none}
+/* PERFORMANCE: mobile = fewer + slower, desktop = full. No JS needed. */
+@media(max-width:640px){.solar-system{transform:scale(.62);transform-origin:center}.solar-system .sun{width:62px;height:62px}.solar-system .planet-label{display:none}.solar-system .planet-jupiter{width:56px;height:56px}.solar-system .planet-saturn{width:46px;height:46px}.solar-system .planet-saturn::after{width:78px;height:19px}}
+@media(prefers-reduced-motion:reduce){.solar-system .orbit{animation:none!important}}
+.hero-art-luxury{background:radial-gradient(ellipse at 80% 20%,color-mix(in srgb,var(--hero-accent) 18%,transparent),transparent 42%),linear-gradient(120deg,#17130f,#30251c 50%,#100f10)}
 .luxury-lines{position:absolute;inset:12%;border:1px solid color-mix(in srgb,var(--hero-accent) 60%,transparent);transform:skewX(-14deg);box-shadow:20px 20px 0 -19px var(--hero-secondary),40px 40px 0 -39px var(--hero-accent)}
-.hero-glass{background:linear-gradient(135deg,#111827,#24334b)}
-.hero-art-glass{background:radial-gradient(circle at 20% 30%,#4f46e566,transparent 35%),radial-gradient(circle at 80% 65%,#06b6d466,transparent 35%)}
-.glass-orb{position:absolute;width:clamp(150px,24vw,300px);aspect-ratio:1;border:1px solid #ffffff55;border-radius:36%;background:linear-gradient(135deg,#ffffff38,#ffffff05);backdrop-filter:blur(3px);transform:rotate(28deg)}
+.hero-glass{background:var(--surface-3)}
+.hero-art-glass{background:radial-gradient(circle at 20% 30%,color-mix(in srgb,var(--hero-accent) 12%,transparent),transparent 38%),radial-gradient(circle at 80% 65%,color-mix(in srgb,#b8912f 12%,transparent),transparent 38%)}
+.glass-orb{position:absolute;width:clamp(150px,24vw,300px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--text) 22%,transparent);border-radius:50%;background:color-mix(in srgb,var(--surface-2) 70%,transparent);transform:rotate(28deg)}
 .glass-one{top:-20%;left:12%}.glass-two{right:12%;bottom:-35%;width:clamp(190px,30vw,370px);transform:rotate(55deg)}
-.hero-art-creative{background:linear-gradient(120deg,#101322,#25203c 55%,#111827)}
-.creative-shape{position:absolute;display:block;border-radius:38% 62% 58% 42%;filter:blur(.2px);opacity:.72}
-.shape-one{width:34vw;height:34vw;max-width:420px;max-height:420px;right:8%;top:-35%;background:linear-gradient(135deg,var(--hero-accent),transparent)}
-.shape-two{width:28vw;height:28vw;max-width:340px;max-height:340px;left:8%;bottom:-40%;background:linear-gradient(135deg,var(--hero-secondary),transparent);transform:rotate(42deg)}
-.shape-three{width:14vw;height:14vw;max-width:170px;max-height:170px;left:42%;top:12%;border:1px solid #ffffff65;transform:rotate(45deg)}
+.hero-art-creative{background:linear-gradient(180deg,var(--surface) 0%,var(--surface-3) 100%)}
+.creative-shape{position:absolute;display:block;border-radius:50%;opacity:.72}
+.shape-one{width:34vw;height:34vw;max-width:420px;max-height:420px;right:8%;top:-35%;background:radial-gradient(circle,var(--hero-accent),transparent 70%)}
+.shape-two{width:28vw;height:28vw;max-width:340px;max-height:340px;left:8%;bottom:-40%;background:radial-gradient(circle,#b8912f,transparent 70%);transform:rotate(42deg)}
+.shape-three{width:14vw;height:14vw;max-width:170px;max-height:170px;left:42%;top:12%;border:1px solid color-mix(in srgb,var(--hero-accent) 55%,transparent);transform:rotate(45deg)}
 .hero-cover-fallback{background-size:cover}
 @media(prefers-reduced-motion:no-preference){.solar-system .orbit b{animation:solar-drift 18s linear infinite;transform-origin:0 0}.solar-system .orbit-two b{animation-duration:26s}.solar-system .orbit-three b{animation-duration:34s}@keyframes solar-drift{to{transform:rotate(360deg) translateX(1px)}}}
+
+/* ---- Professional polish (identity unchanged) ---- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card-ink{transition:transform .25s var(--ease-ink),box-shadow .25s var(--ease-ink)}
+.card-ink:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 0 color-mix(in srgb,var(--accent) 22%,transparent)}
+.folio-project{position:relative;background:var(--surface-2);border:1px solid var(--line);transition:transform .25s var(--ease-ink),box-shadow .25s var(--ease-ink)}
+.folio-project:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 0 color-mix(in srgb,var(--accent) 22%,transparent)}
+.folio-project::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--accent)}
+.folio-link{transition:transform .2s var(--ease-ink),background-color .2s var(--ease-ink),border-color .2s var(--ease-ink)}
+.folio-link:hover{transform:translate(-2px,-2px);background:var(--surface-3);border-color:var(--line-strong)}
+@media(prefers-reduced-motion:reduce){.marquee-track,.spin-slow{animation:none!important}}
