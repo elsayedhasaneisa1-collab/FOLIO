@@ -513,12 +513,7 @@ function Hero({
       </div>
       <div className={`hero-content relative mx-auto w-full max-w-6xl px-5 pb-12 pt-2 md:px-8 ${isCentered ? "text-center" : ""}`}>
         <div className={`flex flex-col gap-5 ${isCentered ? "items-center" : "items-start"}`}>
-          {profile.avatarUrl && (() => {
-            const av = avatarStyle(profile.avatarUrl, 176, 999);
-            return <div className="folio-avatar-wrap">
-              {av.tile === null ? <img src={av.src} alt={profile.name || "الصورة الشخصية"} draggable={false} className="rounded-full object-cover" /> : <div role="img" aria-label={profile.name || "الصورة الشخصية"} className="rounded-full" style={{ ...av.style }} />}
-            </div>;
-          })()}
+
           <div className="max-w-4xl">
             <p className="label mb-3 inline-flex rounded-full border px-3 py-1.5" style={{ color: accent, borderColor: `${accent}66`, background: `${accent}14` }}>FOLIO · صفحة شخصية</p>
             <h1 className="hero-name display text-4xl font-bold leading-tight md:text-6xl" style={{ color: fg }}>{profile.name || "اسمك هنا"}</h1>
@@ -732,6 +727,12 @@ export default function PageRenderer({
         {design.profile.coverVideoUrl && (
           <div aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 60%, ${bg} 100%)` }} />
         )}
+                  {profile.avatarUrl && (() => {
+            const av = avatarStyle(profile.avatarUrl, 176, 999);
+            return <div className="folio-avatar-on-cover">
+              {av.tile === null ? <img src={av.src} alt={profile.name || "الصورة الشخصية"} draggable={false} className="rounded-full object-cover" /> : <div role="img" aria-label={profile.name || "الصورة الشخصية"} className="rounded-full" style={{ ...av.style }} />}
+            </div>;
+          })()}
         {watermark && <span className="pointer-events-none absolute bottom-5 end-6 z-10 rounded-full bg-black/45 px-3 py-1 text-xs text-white/90 backdrop-blur-sm">{design.profile.name || pageTitle} · FOLIO</span>}
       </section>
 
