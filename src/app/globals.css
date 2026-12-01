@@ -480,3 +480,67 @@ body::before {
 /* Solar: even quieter now that avatar is on cover edge - never fights the name */
 .hero-solar-bg .solar-system{opacity:.38}
 .hero-name{text-shadow:0 2px 14px rgba(18,16,13,.75)}
+
+/* ===== FIX 2: Avatar INSIDE cover + rotating ring + bottom dim ===== */
+.folio-profile-cover{overflow:visible!important}
+.folio-profile-cover::after{background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.25) 58%,rgba(18,16,13,.88) 88%,var(--surface) 100%)!important}
+/* Avatar anchored to COVER, not Hero - fully visible, bottom edge overlap */
+.folio-avatar-on-cover{position:absolute!important;bottom:-58px!important;inset-inline-start:20px!important;z-index:20!important;width:128px!important;height:128px!important;border-radius:999px!important;padding:5px!important;background:var(--surface)!important;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.35)!important}
+.folio-avatar-on-cover img,.folio-avatar-on-cover [role="img"]{width:118px!important;height:118px!important;border-radius:999px!important;object-fit:cover!important}
+@media(min-width:768px){.folio-avatar-on-cover{bottom:-72px!important;inset-inline-start:36px!important;width:164px!important;height:164px!important}.folio-avatar-on-cover img,.folio-avatar-on-cover [role="img"]{width:154px!important;height:154px!important}}
+@media(max-width:640px){.folio-avatar-on-cover{bottom:-48px!important;width:108px!important;height:108px!important}.folio-avatar-on-cover img,.folio-avatar-on-cover [role="img"]{width:98px!important;height:98px!important}}
+/* Rotating circle around logo/avatar - dashed ring + dot */
+.folio-avatar-on-cover::before{content:"";position:absolute;inset:-9px;border-radius:999px;border:1.5px dashed color-mix(in srgb,var(--accent) 75%,transparent);animation:folio-spin 14s linear infinite}
+.folio-avatar-on-cover::after{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 3px var(--surface);animation:folio-spin 14s linear infinite;transform-origin:50% calc(50% + 0px)}
+@keyframes folio-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.folio-avatar-on-cover::before,.folio-avatar-on-cover::after{animation:none!important}}
+/* Hero needs space for avatar overlapping cover */
+.hero-content{padding-top:86px!important}
+@media(min-width:768px){.hero-content{padding-top:98px!important}}
+/* Old Hero avatar - hide it, we moved avatar to cover */
+.hero-content .folio-avatar-wrap{display:none!important}
+
+/* ===== SOLAR: HALF on LEFT edge - only half visible ===== */
+.hero-solar-bg{position:absolute!important;inset:0!important;overflow:hidden!important;pointer-events:none!important;z-index:0!important}
+.hero-solar-bg .solar-system{
+  position:absolute!important;
+  left:0!important; top:52%!important;
+  transform:translate(-50%,-50%)!important;
+  width:100%!important; height:100%!important;
+  display:grid!important; place-items:center!important;
+  opacity:.95!important;
+  mask-image:none!important; -webkit-mask-image:none!important;
+}
+/* Sun sits EXACTLY on left edge - half in, half out */
+.hero-solar-bg .solar-system .sun{
+  width:clamp(110px,28vw,190px)!important; height:clamp(110px,28vw,190px)!important;
+  box-shadow:0 0 40px rgba(255,180,40,.9),0 0 110px rgba(255,120,20,.55),0 0 220px rgba(210,69,43,.35)!important;
+}
+/* Orbits centered on sun (left edge) so right half only is visible */
+.hero-solar-bg .solar-system .orbit-mercury{width:min(70vw,420px)!important;height:calc(min(70vw,420px)*.36)!important}
+.hero-solar-bg .solar-system .orbit-venus{width:min(95vw,580px)!important;height:calc(min(95vw,580px)*.36)!important}
+.hero-solar-bg .solar-system .orbit-earth{width:min(120vw,740px)!important;height:calc(min(120vw,740px)*.36)!important}
+.hero-solar-bg .solar-system .orbit-mars{width:min(145vw,900px)!important;height:calc(min(145vw,900px)*.36)!important}
+.hero-solar-bg .solar-system .orbit-jupiter{width:min(175vw,1080px)!important;height:calc(min(175vw,1080px)*.36)!important}
+.hero-solar-bg .solar-system .orbit-saturn{width:min(205vw,1280px)!important;height:calc(min(205vw,1280px)*.36)!important}
+.hero-solar-bg .solar-system .orbit-uranus{width:min(235vw,1460px)!important;height:calc(min(235vw,1460px)*.36)!important}
+.hero-solar-bg .solar-system .orbit-neptune{width:min(265vw,1640px)!important;height:calc(min(265vw,1640px)*.36)!important}
+/* ULTRA REALISTIC: bigger, more detailed planets - still CSS only */
+.hero-solar-bg .solar-system .planet-mercury{width:22px!important;height:22px!important}
+.hero-solar-bg .solar-system .planet-venus{width:38px!important;height:38px!important}
+.hero-solar-bg .solar-system .planet-earth{width:40px!important;height:40px!important}
+.hero-solar-bg .solar-system .planet-mars{width:30px!important;height:30px!important}
+.hero-solar-bg .solar-system .planet-jupiter{width:92px!important;height:92px!important}
+.hero-solar-bg .solar-system .planet-saturn{width:74px!important;height:74px!important}
+.hero-solar-bg .solar-system .planet-saturn::after{width:128px!important;height:30px!important;border-width:4px!important}
+.hero-solar-bg .solar-system .planet-uranus{width:52px!important;height:52px!important}
+.hero-solar-bg .solar-system .planet-neptune{width:50px!important;height:50px!important}
+.hero-solar-bg .solar-system .planet-label{display:none!important}
+/* Desktop: same idea, sun on left edge, a bit smaller so text stays readable */
+@media(min-width:768px){
+  .hero-solar-bg .solar-system{opacity:.85!important;left:0!important}
+  .hero-solar-bg .solar-system .sun{width:150px!important;height:150px!important}
+}
+/* Text must stay ABOVE solar */
+.hero-content{position:relative!important;z-index:2!important}
+.hero-name,.hero-tagline{text-shadow:0 2px 16px rgba(18,16,13,.85),0 0 24px rgba(18,16,13,.6)!important}
