@@ -253,7 +253,7 @@ function BlockView({
                 alt={block.items[0].title ?? ""}
                 loading="lazy"
                 className="h-56 w-full object-cover"
-                style={{ border: "1px solid currentColor", opacity: 0.92 }}
+                style={{ border: "1px solid var(--line)", opacity: 0.96 }}
               />
             )}
           </div>
@@ -278,19 +278,9 @@ function BlockView({
         {block.type === "projects" && (
           <div className={`grid gap-6 ${gridCls}`} style={{ perspective: "1200px" }}>
             {block.items.map((it, n) => (
-              <TiltCard key={it.id} className="h-full rounded-xl">
-                <article
-                  className="group relative flex h-full flex-col overflow-hidden rounded-xl"
-                  style={{
-                    border: "1px solid rgba(127,127,127,.4)",
-                    background: "rgba(127,127,127,.06)",
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 z-10 h-[3px]"
-                    style={{ background: `linear-gradient(270deg, ${hi}, transparent)` }}
-                  />
+              <TiltCard key={it.id} className="h-full">
+                <article className="folio-project group relative flex h-full flex-col overflow-hidden">
+
                   {it.image && (
                     <div className="overflow-hidden">
                       <img
@@ -356,11 +346,8 @@ function BlockView({
                   href={it.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow ugc"
-                  className="fx-link flex items-center gap-4 rounded-lg px-5 py-4"
-                  style={{
-                    border: "1px solid rgba(127,127,127,.45)",
-                    background: "rgba(127,127,127,.06)",
-                  }}
+                  className="folio-link fx-link flex items-center gap-4 px-5 py-4"
+                  style={{ border: "1px solid var(--line)", background: "var(--surface-2)" }}
                 >
                   {inner}
                 </a>
@@ -386,8 +373,8 @@ function BlockView({
                   src={it.image}
                   alt={it.title ?? ""}
                   loading="lazy"
-                  className="h-56 w-full rounded-lg object-cover transition-transform duration-300 hover:scale-[1.03]"
-                  style={{ border: "1px solid rgba(127,127,127,.4)" }}
+                  className="h-56 w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                  style={{ border: "1px solid var(--line)" }}
                 />
               ) : null
             )}
@@ -462,14 +449,8 @@ function BlockView({
         {block.type === "stats" && (
           <div className={`grid gap-4 ${gridCls}`} style={{ perspective: "1200px" }}>
             {block.items.map((it) => (
-              <TiltCard key={it.id} className="rounded-xl">
-                <div
-                  className="relative overflow-hidden rounded-xl p-6"
-                  style={{
-                    border: "1px solid rgba(127,127,127,.4)",
-                    background: "rgba(127,127,127,.08)",
-                  }}
-                >
+              <TiltCard key={it.id}>
+                <div className="folio-project relative overflow-hidden p-6">
                   <span
                     aria-hidden="true"
                     className="absolute -left-8 -top-8 h-28 w-28 rounded-full"
@@ -507,13 +488,25 @@ function Hero({
 }) {
   const { profile } = design;
   const template = design.theme.heroTemplate ?? "solar";
-  const secondary = design.theme.secondary ?? "#8b5cf6";
+  const secondary = design.theme.secondary ?? "#b8912f";
   const isCentered = layout === "bento";
   return (
     <header className={`relative isolate overflow-hidden ${template === "glass" ? "hero-glass" : ""}`}
       style={{ background: design.theme.pageBackground || bg }}>
       <div aria-hidden="true" className={`hero-art hero-art-${template}`} style={{ "--hero-accent": accent, "--hero-secondary": secondary } as React.CSSProperties}>
-        {template === "solar" && <div className="solar-system"><i className="sun"/><i className="orbit orbit-one"><b/></i><i className="orbit orbit-two"><b/></i><i className="orbit orbit-three"><b/></i></div>}
+        {template === "solar" && (
+          <div className="solar-system" aria-hidden="true">
+            <i className="sun" />
+            <i className="orbit orbit-mercury"><b className="planet planet-mercury"><span className="planet-label">Mercury</span></b></i>
+            <i className="orbit orbit-venus"><b className="planet planet-venus"><span className="planet-label">Venus</span></b></i>
+            <i className="orbit orbit-earth"><b className="planet planet-earth"><span className="planet-label">Earth</span></b></i>
+            <i className="orbit orbit-mars"><b className="planet planet-mars"><span className="planet-label">Mars</span></b></i>
+            <i className="orbit orbit-jupiter"><b className="planet planet-jupiter"><span className="planet-label">Jupiter</span></b></i>
+            <i className="orbit orbit-saturn"><b className="planet planet-saturn"><span className="planet-label">Saturn</span></b></i>
+            <i className="orbit orbit-uranus"><b className="planet planet-uranus"><span className="planet-label">Uranus</span></b></i>
+            <i className="orbit orbit-neptune"><b className="planet planet-neptune"><span className="planet-label">Neptune</span></b></i>
+          </div>
+        )}
         {template === "luxury" && <div className="luxury-lines"/>}
         {template === "glass" && <><i className="glass-orb glass-one"/><i className="glass-orb glass-two"/></>}
         {template === "creative" && <><i className="creative-shape shape-one"/><i className="creative-shape shape-two"/><i className="creative-shape shape-three"/></>}
@@ -522,7 +515,7 @@ function Hero({
         <div className={`-mt-16 flex flex-col gap-5 md:-mt-20 ${isCentered ? "items-center" : "items-start"}`}>
           {profile.avatarUrl && (() => {
             const av = avatarStyle(profile.avatarUrl, 176, 999);
-            return <div className="relative z-10 rounded-full p-1.5 shadow-2xl" style={{ background: `linear-gradient(135deg, ${accent}, ${secondary})` }}>
+            return <div className="relative z-10 rounded-full p-1.5" style={{ background: accent, boxShadow: "4px 4px 0 0 var(--accent-deep, #8e2a19)" }}>
               {av.tile === null ? <img src={av.src} alt={profile.name || "الصورة الشخصية"} draggable={false} className="h-40 w-40 rounded-full border-4 object-cover md:h-52 md:w-52" style={{ borderColor: bg }} /> : <div role="img" aria-label={profile.name || "الصورة الشخصية"} className="h-40 w-40 rounded-full border-4 md:h-52 md:w-52" style={{ ...av.style, width: undefined, height: undefined, borderColor: bg }} />}
             </div>;
           })()}
@@ -733,7 +726,7 @@ export default function PageRenderer({
         ) : (
           <div
             className={`h-full w-full hero-cover-fallback hero-art-${design.theme.heroTemplate ?? "solar"}`}
-            style={{ background: `linear-gradient(120deg, ${accent}55, ${design.theme.secondary ?? "#8b5cf6"}55, ${bg})` }}
+            style={{ background: `linear-gradient(120deg, ${accent}33, ${bg} 55%, var(--surface-3, ${bg}))` }}
           />
         )}
         {design.profile.coverVideoUrl && (
