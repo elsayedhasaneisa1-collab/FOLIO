@@ -1,0 +1,401 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   FOLIO — Arabic letterpress identity kit
+   Surface = warm rag paper. Ink = vermilion. Structure = hairline rules.
+------------------------------------------------------------------ */
+
+:root {
+  --surface: #f4efe6;
+  --surface-2: #fbf8f2;
+  --surface-3: #eae2d5;
+  --text: #161311;
+  --text-2: #5a4f46;
+  --text-3: #8a7c6f;
+  --line: #d9cebd;
+  --line-strong: #b9a992;
+  --accent: #d2452b;
+  --accent-soft: #f0a08d;
+  --accent-deep: #8e2a19;
+  --accent-ink: #fff6f2;
+  --brass: #b8912f;
+  --shadow-ink: 0 1px 0 rgba(22, 19, 17, 0.06), 0 18px 40px -28px rgba(22, 19, 17, 0.35);
+  --grain-opacity: 0.42;
+  color-scheme: light;
+}
+
+.dark {
+  --surface: #17130f;
+  --surface-2: #221c17;
+  --surface-3: #2c241d;
+  --text: #f4efe6;
+  --text-2: #c4b6a6;
+  --text-3: #8f8172;
+  --line: #3b3129;
+  --line-strong: #564738;
+  --accent: #e0563b;
+  --accent-soft: #7a2e1e;
+  --accent-deep: #f0a08d;
+  --accent-ink: #1a0e09;
+  --brass: #d9ae4e;
+  --shadow-ink: 0 1px 0 rgba(0, 0, 0, 0.3), 0 22px 50px -30px rgba(0, 0, 0, 0.8);
+  --grain-opacity: 0.3;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-rule: var(--line);
+  --color-rule-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-ink: var(--accent-ink);
+  --color-brass: var(--brass);
+
+  --font-sans: var(--font-tajawal), "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-reem), "Reem Kufi", var(--font-tajawal), serif;
+  --font-mono: var(--font-space), "Space Grotesk", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.333rem;
+  --text-2xl: 1.777rem;
+  --text-3xl: 2.369rem;
+  --text-4xl: 3.157rem;
+  --text-5xl: 4.209rem;
+  --text-6xl: 5.61rem;
+  --text-7xl: 7.478rem;
+
+  --ease-ink: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Never let a wide child create sideways scrolling / a frozen page on phones.
+   `clip` (unlike `hidden`) keeps position: sticky working. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Warm paper grain over the whole page — material, not decoration. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: calc(var(--grain-opacity) * 0.5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+
+.dark body::before {
+  opacity: 0.08;
+}
+
+/* Phones: a full-screen fixed overlay re-composited on every scroll frame is
+   what froze the pages. Drop it on touch devices and small screens. */
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  body::before {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---- typographic details ---------------------------------------- */
+
+.label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.display {
+  font-family: var(--font-display);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.tight-head {
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+/* hairline rules — the structural device borrowed from newspaper mastheads */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.rule-strong {
+  border: 0;
+  border-top: 2px solid var(--text);
+  margin: 0;
+}
+.rule-double {
+  border: 0;
+  border-top: 3px double var(--line-strong);
+  margin: 0;
+}
+
+/* ---- surfaces ---------------------------------------------------- */
+
+/* Warm paper surface. The photographic texture is applied inline in JSX
+   (relative asset URLs), so the stylesheet never depends on a bundler
+   asset resolution. */
+.paper {
+  background-color: var(--surface-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.ink-band {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.card-ink {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+/* ---- controls ---------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  padding: 0.72rem 1.35rem;
+  border: 1px solid transparent;
+  transition:
+    transform 0.22s var(--ease-ink),
+    background-color 0.22s var(--ease-ink),
+    color 0.22s var(--ease-ink),
+    border-color 0.22s var(--ease-ink),
+    box-shadow 0.22s var(--ease-ink);
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 4px 4px 0 0 var(--accent-deep);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--accent-deep);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--accent-deep);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--surface);
+  border-color: var(--text);
+}
+.btn-brass {
+  background: var(--brass);
+  color: #1a1206;
+  box-shadow: 4px 4px 0 0 color-mix(in srgb, var(--brass) 55%, #000);
+}
+
+.field {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  padding: 0.72rem 0.95rem;
+  font-size: 0.975rem;
+  transition:
+    border-color 0.2s var(--ease-ink),
+    box-shadow 0.2s var(--ease-ink);
+}
+.field::placeholder {
+  color: var(--text-3);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--accent-deep);
+}
+
+.link-ink {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--line-strong);
+  transition: color 0.2s var(--ease-ink), text-decoration-color 0.2s var(--ease-ink);
+}
+.link-ink:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* ---- misc -------------------------------------------------------- */
+
+.marquee-track {
+  animation: marquee 46s linear infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.spin-slow {
+  animation: spin 22s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reg-offset {
+  animation: reg 0.5s var(--ease-ink) both;
+}
+@keyframes reg {
+  from {
+    opacity: 0;
+    transform: translate3d(6px, 10px, 0);
+    filter: blur(1px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Hide scrollbars on horizontal strips (used by avatar library tabs) */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-active {
+  background: var(--text);
+  color: var(--surface);
+}
+
+/* FOLIO profile cover themes */
+.hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.95}
+.hero-art-solar{background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--hero-accent) 18%,transparent),transparent 55%),linear-gradient(135deg,#080d20,#10142b 55%,#080d20)}
+.solar-system{position:absolute;inset:0;display:grid;place-items:center}
+.solar-system .sun{width:clamp(58px,9vw,110px);height:clamp(58px,9vw,110px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,var(--hero-accent) 42%,#e36c32 75%);box-shadow:0 0 35px var(--hero-accent),0 0 110px color-mix(in srgb,var(--hero-accent) 50%,transparent)}
+.solar-system .orbit{position:absolute;border:1px solid #ffffff38;border-radius:50%;transform:rotate(-18deg)}
+.solar-system .orbit-one{width:clamp(170px,28vw,340px);height:clamp(85px,14vw,170px)}
+.solar-system .orbit-two{width:clamp(260px,45vw,540px);height:clamp(130px,23vw,270px);transform:rotate(24deg)}
+.solar-system .orbit-three{width:clamp(350px,62vw,740px);height:clamp(175px,31vw,370px);transform:rotate(-34deg)}
+.solar-system .orbit b{position:absolute;top:50%;left:0;width:13px;height:13px;border-radius:50%;background:var(--hero-secondary);box-shadow:0 0 18px var(--hero-secondary)}
+.solar-system .orbit-two b{width:18px;height:18px;background:#e8c27b;box-shadow:0 0 20px #e8c27b}
+.solar-system .orbit-three b{width:9px;height:9px;background:#9fd5ff;box-shadow:0 0 15px #9fd5ff}
+.hero-art-luxury{background:radial-gradient(ellipse at 80% 20%,color-mix(in srgb,var(--hero-accent) 22%,transparent),transparent 42%),linear-gradient(120deg,#17130f,#30251c 50%,#100f10)}
+.luxury-lines{position:absolute;inset:12%;border:1px solid color-mix(in srgb,var(--hero-accent) 60%,transparent);transform:skewX(-14deg);box-shadow:20px 20px 0 -19px var(--hero-secondary),40px 40px 0 -39px var(--hero-accent)}
+.hero-glass{background:linear-gradient(135deg,#111827,#24334b)}
+.hero-art-glass{background:radial-gradient(circle at 20% 30%,#4f46e566,transparent 35%),radial-gradient(circle at 80% 65%,#06b6d466,transparent 35%)}
+.glass-orb{position:absolute;width:clamp(150px,24vw,300px);aspect-ratio:1;border:1px solid #ffffff55;border-radius:36%;background:linear-gradient(135deg,#ffffff38,#ffffff05);backdrop-filter:blur(3px);transform:rotate(28deg)}
+.glass-one{top:-20%;left:12%}.glass-two{right:12%;bottom:-35%;width:clamp(190px,30vw,370px);transform:rotate(55deg)}
+.hero-art-creative{background:linear-gradient(120deg,#101322,#25203c 55%,#111827)}
+.creative-shape{position:absolute;display:block;border-radius:38% 62% 58% 42%;filter:blur(.2px);opacity:.72}
+.shape-one{width:34vw;height:34vw;max-width:420px;max-height:420px;right:8%;top:-35%;background:linear-gradient(135deg,var(--hero-accent),transparent)}
+.shape-two{width:28vw;height:28vw;max-width:340px;max-height:340px;left:8%;bottom:-40%;background:linear-gradient(135deg,var(--hero-secondary),transparent);transform:rotate(42deg)}
+.shape-three{width:14vw;height:14vw;max-width:170px;max-height:170px;left:42%;top:12%;border:1px solid #ffffff65;transform:rotate(45deg)}
+.hero-cover-fallback{background-size:cover}
+@media(prefers-reduced-motion:no-preference){.solar-system .orbit b{animation:solar-drift 18s linear infinite;transform-origin:0 0}.solar-system .orbit-two b{animation-duration:26s}.solar-system .orbit-three b{animation-duration:34s}@keyframes solar-drift{to{transform:rotate(360deg) translateX(1px)}}}

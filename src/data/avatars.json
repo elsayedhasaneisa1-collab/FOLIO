@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "groups": {
+    "a": "مجموعة أ",
+    "b": "مجموعة ب",
+    "c": "إضافات"
+  },
+  "avatars": [
+    { "id": "avatar-01", "label": "أفاتار 1", "group": "a", "url": "/avatars/avatar-01.svg" },
+    { "id": "avatar-02", "label": "أفاتار 2", "group": "a", "url": "/avatars/avatar-02.svg" },
+    { "id": "avatar-03", "label": "أفاتار 3", "group": "a", "url": "/avatars/avatar-03.svg" },
+    { "id": "avatar-04", "label": "أفاتار 4", "group": "a", "url": "/avatars/avatar-04.svg" },
+    { "id": "avatar-05", "label": "أفاتار 5", "group": "a", "url": "/avatars/avatar-05.svg" },
+    { "id": "avatar-06", "label": "أفاتار 6", "group": "b", "url": "/avatars/avatar-06.svg" },
+    { "id": "avatar-07", "label": "أفاتار 7", "group": "b", "url": "/avatars/avatar-07.svg" },
+    { "id": "avatar-08", "label": "أفاتار 8", "group": "b", "url": "/avatars/avatar-08.svg" },
+    { "id": "avatar-09", "label": "أفاتار 9", "group": "b", "url": "/avatars/avatar-09.svg" },
+    { "id": "avatar-10", "label": "أفاتار 10", "group": "b", "url": "/avatars/avatar-10.svg" }
+  ]
+}
