@@ -704,16 +704,42 @@ export default function PageRenderer({
         onDone={() => setIntroDone(true)}
       />
 
-      <section className="relative h-[320px] w-full overflow-hidden sm:h-[400px] md:h-[500px] lg:h-[560px]" aria-label="غلاف الصفحة">
+      <section
+        className="folio-profile-cover relative flex h-[220px] w-full items-center justify-center overflow-hidden sm:h-[280px] md:h-[340px] lg:h-[400px]"
+        aria-label="غلاف الصفحة"
+        style={{ background: bg }}
+      >
         {design.profile.coverVideoUrl ? (
-          <video className="h-full w-full object-cover" src={design.profile.coverVideoUrl} autoPlay muted loop playsInline preload="metadata" poster={design.profile.coverUrl ? parseAvatar(design.profile.coverUrl).src : undefined} controls={false}/>
+          <video
+            className="h-full w-full object-cover"
+            src={design.profile.coverVideoUrl}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={design.profile.coverUrl ? parseAvatar(design.profile.coverUrl).src : undefined}
+            controls={false}
+          />
         ) : design.profile.coverUrl ? (
-          <img src={parseAvatar(design.profile.coverUrl).src} alt="" draggable={false} className="h-full w-full object-cover"/>
+          <img
+            src={parseAvatar(design.profile.coverUrl).src}
+            alt=""
+            draggable={false}
+            loading="eager"
+            fetchPriority="high"
+            className="folio-profile-cover-image relative z-[1] h-full w-full object-contain"
+          />
         ) : (
-          <div className={`h-full w-full hero-cover-fallback hero-art-${design.theme.heroTemplate ?? "solar"}`} style={{ background: `linear-gradient(120deg, ${accent}55, ${design.theme.secondary ?? "#8b5cf6"}55, ${bg})` }} />
+          <div
+            className={`h-full w-full hero-cover-fallback hero-art-${design.theme.heroTemplate ?? "solar"}`}
+            style={{ background: `linear-gradient(120deg, ${accent}55, ${design.theme.secondary ?? "#8b5cf6"}55, ${bg})` }}
+          />
         )}
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 45%, ${bg} 100%)` }} />
-        {watermark && <span className="pointer-events-none absolute bottom-5 end-6 rounded-full bg-black/30 px-3 py-1 text-xs text-white/75">{design.profile.name || pageTitle} · FOLIO</span>}
+        {design.profile.coverVideoUrl && (
+          <div aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 60%, ${bg} 100%)` }} />
+        )}
+        {watermark && <span className="pointer-events-none absolute bottom-5 end-6 z-10 rounded-full bg-black/45 px-3 py-1 text-xs text-white/90 backdrop-blur-sm">{design.profile.name || pageTitle} · FOLIO</span>}
       </section>
 
       <Hero design={design} layout={layout} accent={accent} fg={fg} bg={bg} />
