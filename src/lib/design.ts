@@ -4,6 +4,7 @@ import { z } from "zod";
    Structured page design model.
    Everything a page can contain is data with an allow-list of shapes.
    Raw HTML / JavaScript is never accepted, stored or rendered.
+   FIX: Solar removed + secondary purple removed (FOLIO identity only)
    ================================================================ */
 
 export const BLOCK_TYPES = [
@@ -210,9 +211,9 @@ export const designSchema = z.object({
     .object({
       mode: z.enum(["light", "dark", "auto"]).default("light"),
       accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#d2452b"),
-      secondary: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#8b5cf6"),
+      secondary: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#b8912f"),
       pageBackground: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-      heroTemplate: z.enum(["solar", "luxury", "glass", "creative"]).default("solar"),
+      heroTemplate: z.enum(["luxury", "glass", "creative", "none"]).default("none"),
       font: z
         .enum(["tajawal", "reem", "space"])
         .default("tajawal"),
