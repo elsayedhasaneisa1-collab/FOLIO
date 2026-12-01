@@ -463,3 +463,20 @@ body::before {
 .folio-avatar-wrap img,.folio-avatar-wrap [role="img"]{width:104px!important;height:104px!important;border-radius:999px!important;object-fit:cover!important;border:none!important}
 @media(min-width:768px){.folio-avatar-wrap{margin-top:-62px!important}.folio-avatar-wrap img,.folio-avatar-wrap [role="img"]{width:132px!important;height:132px!important}}
 @media(max-width:640px){.hero-solar-bg .solar-system{transform:scale(.78);opacity:.45}}
+
+/* ===== FACEBOOK-STYLE COVER ===== */
+/* Cover: full-bleed like Facebook, no padding, no contain, no black bars */
+.folio-profile-cover{height:240px!important;min-height:220px;background:#12100d!important;border-bottom:1px solid var(--line)}
+@media(min-width:768px){.folio-profile-cover{height:320px!important}}
+@media(min-width:1200px){.folio-profile-cover{height:360px!important}}
+.folio-profile-cover-image{object-fit:cover!important;object-position:center!important;padding:0!important;width:100%!important;height:100%!important}
+.folio-profile-cover::after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.18) 100%)!important;box-shadow:none!important}
+/* Avatar: Facebook overlap - sits ON the bottom edge of cover, right side in RTL */
+.hero-content{padding-top:72px!important}
+.folio-avatar-wrap{position:absolute!important;top:-64px!important;inset-inline-start:24px!important;margin-top:0!important;z-index:10!important;padding:4px!important;background:var(--surface)!important;border-radius:999px!important;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.25)!important}
+.folio-avatar-wrap img,.folio-avatar-wrap [role="img"]{width:132px!important;height:132px!important}
+@media(min-width:768px){.hero-content{padding-top:84px!important}.folio-avatar-wrap{top:-76px!important;inset-inline-start:40px!important}.folio-avatar-wrap img,.folio-avatar-wrap [role="img"]{width:168px!important;height:168px!important}}
+@media(max-width:640px){.folio-avatar-wrap{inset-inline-start:16px!important}.folio-avatar-wrap img,.folio-avatar-wrap [role="img"]{width:112px!important;height:112px!important}}
+/* Solar: even quieter now that avatar is on cover edge - never fights the name */
+.hero-solar-bg .solar-system{opacity:.38}
+.hero-name{text-shadow:0 2px 14px rgba(18,16,13,.75)}
